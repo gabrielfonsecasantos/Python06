@@ -48,7 +48,7 @@ class NumericProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: int | float | list[int | float]) -> None:
         """Converts and stores int, float, or list of int/float as str"""
 
         if not self.validate(data):
@@ -71,7 +71,7 @@ class TextProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         """Store a single str or each element from a list of str."""
 
         if not self.validate(data):
@@ -102,7 +102,7 @@ class LogProcessor(DataProcessor):
             return True
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         """Format valid log entries as 'LEVEL: message' and store them."""
 
         if not self.validate(data):
@@ -120,8 +120,8 @@ if __name__ == "__main__":
     print("=== Code Nexus - Data Processor ===\n")
     print("Testing Numeric Processor...")
     numeric_processor = NumericProcessor()
-    input_num = 42
-    input_text = "Hello"
+    input_num: int = 42
+    input_text: str = "Hello"
     val_number = numeric_processor.validate(42)
     val_text = numeric_processor.validate(input_text)
     print(f"Trying to validate input '{input_num}': {val_number}")
@@ -133,7 +133,7 @@ if __name__ == "__main__":
         numeric_processor.ingest(foo)
     except ValueError as e:
         print(e)
-    num_list: list[int] = [1, 2, 3, 4, 5]
+    num_list: list[int | float] = [1, 2, 3, 4, 5]
     print(f"Processing data: {num_list}")
     numeric_processor.ingest(num_list)
     print("Extracting 3 values...")
@@ -154,7 +154,7 @@ if __name__ == "__main__":
     rank_str, value_str = extraction
     print(f"Text value {rank_str}: {value_str}")
 
-    print("Testing Log Processor...")
+    print("\nTesting Log Processor...")
     log_processor = LogProcessor()
     log_input_test = "Hello"
     log_processor_validate = log_processor.validate(log_input_test)
